@@ -34,7 +34,7 @@ NetSprint stores reviewed topics, mastered cards, checklist items, and the best 
 
 ## Deploy
 
-The app is static HTML, CSS, and JavaScript. Vercel can deploy the project root without a framework preset or build command. You can upload the folder in Vercel, or import this repository and deploy from the root directory.
+The app is static HTML, CSS, and JavaScript. Vercel deploys the project root without a framework preset or build command. This repository is connected to Vercel: pushes to `main` trigger production deployments, and pull requests can receive preview deployments.
 
 ## Project structure
 
