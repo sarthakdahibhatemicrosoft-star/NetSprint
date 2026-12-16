@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <title>NetSprint — Computer Networks Study Lab</title>
+  <meta name="description" content="A focused, interactive computer networks study lab with concise lessons, flashcards, and exam practice.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NetSprint — Computer Networks Study Lab">
+  <meta property="og:description" content="Learn networking concepts, recall them with flashcards, and practice for your exam.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c1422;
+      --panel: #121e30;
+      --panel-2: #18263b;
+      --line: #26364d;
+      --text: #edf3fb;
+      --muted: #91a2ba;
+      --accent: #6ee7c2;
+      --blue: #86aaff;
+      --yellow: #ffd477;
+      --red: #ff8e9b;
+      --radius: 18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 75% -20%, #203957 0, transparent 48%), var(--bg); color: var(--text); }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .app { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+    aside { padding: 28px 18px; border-right: 1px solid var(--line); background: rgba(12, 20, 34, .82); }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 0 10px 30px; }
+    .brand-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: var(--accent); color: #0b1c22; font-size: 21px; font-weight: 900; }
+    .brand strong { display: block; font-size: 17px; letter-spacing: -.4px; }
+    .brand small { color: var(--muted); font-size: 11px; }
+    .nav-label { padding: 10px 12px; color: #71839d; font-size: 10px; text-transform: uppercase; letter-spacing: 1.6px; font-weight: 800; }
+    .nav { display: grid; gap: 6px; }
+    .nav button { width: 100%; padding: 11px 12px; border: 0; border-radius: 11px; background: transparent; color: #aab8ca; text-align: left; cursor: pointer; transition: .18s ease; }
+    .nav button:hover, .nav button.active { background: #1a2a3e; color: var(--text); }
+    .nav button.active { box-shadow: inset 3px 0 var(--accent); }
+    .nav .icon { display: inline-block; width: 27px; color: var(--accent); }
+    .sidebar-note { margin: 36px 5px 0; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(145deg, #16283a, #111b2b); }
+    .sidebar-note b { font-size: 12px; }
+    .sidebar-note p { margin: 7px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    main { min-width: 0; padding: 28px clamp(20px, 4vw, 58px) 56px; max-width: 1480px; width: 100%; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 30px; }
+    .eyebrow { color: var(--accent); font-size: 11px; text-transform: uppercase; letter-spacing: 1.7px; font-weight: 800; }
+    h1 { margin: 5px 0 0; font-size: clamp(24px, 3vw, 34px); letter-spacing: -1.2px; }
+    .exam-pill { padding: 9px 13px; border: 1px solid #554b35; border-radius: 99px; background: #30291d; color: var(--yellow); font-size: 12px; white-space: nowrap; }
+    .view { display: none; }
+    .view.active { display: block; animation: appear .22s ease-out; }
+    @keyframes appear { from { opacity: .4; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(220px, .75fr); gap: 18px; margin-bottom: 19px; }
+    .hero-card { position: relative; overflow: hidden; min-height: 220px; padding: clamp(22px, 3vw, 34px); border: 1px solid #2b4560; border-radius: var(--radius); background: linear-gradient(112deg, #1a3148 0%, #17283b 52%, #152238 100%); }
+    .hero-card:after { content: "↗"; position: absolute; right: 24px; bottom: -42px; color: rgba(110, 231, 194, .08); font-size: 230px; font-weight: 300; line-height: 1; }
+    .hero-card h2 { position: relative; z-index: 1; max-width: 560px; margin: 8px 0 11px; font-size: clamp(25px, 3.2vw, 38px); line-height: 1.12; letter-spacing: -1.3px; }
+    .hero-card p { position: relative; z-index: 1; max-width: 570px; margin: 0; color: #afbed0; font-size: 14px; line-height: 1.65; }
+    .button { position: relative; z-index: 2; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 20px; padding: 11px 15px; border: 0; border-radius: 10px; background: var(--accent); color: #0b1c22; font-weight: 800; cursor: pointer; transition: transform .15s, filter .15s; }
+    .button:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .button.secondary { border: 1px solid var(--line); background: #1c2a3e; color: var(--text); }
+    .button.ghost { border: 1px solid #37516a; background: transparent; color: var(--accent); }
+    .focus-card { padding: 23px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+    .focus-card h3 { margin: 9px 0 8px; font-size: 18px; }
+    .focus-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .focus-time { margin-top: 18px; color: var(--yellow); font-size: 12px; font-weight: 700; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 10px; margin: 27px 0 13px; }
+    .section-head h2 { margin: 0; font-size: 18px; letter-spacing: -.3px; }
+    .section-head span { color: var(--muted); font-size: 12px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .stat { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+    .stat-icon { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 12px; background: #1b3441; color: var(--accent); font-size: 19px; }
+    .stat strong { display: block; font-size: 20px; }
+    .stat small { color: var(--muted); font-size: 11px; }
+    .topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .topic-card { min-height: 150px; padding: 17px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); cursor: pointer; transition: .18s; }
+    .topic-card:hover { border-color: #53738e; transform: translateY(-2px); }
+    .topic-top { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
+    .topic-card h3 { margin: 17px 0 6px; font-size: 15px; }
+    .topic-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .progress-track { height: 5px; margin-top: 13px; border-radius: 5px; background: #25364b; overflow: hidden; }
+    .progress-track span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .3s; }
+    .two-col { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+    .topic-list { padding: 11px; }
+    .topic-list button { display: block; width: 100%; padding: 12px; border: 0; border-radius: 10px; background: transparent; color: #aebdd0; text-align: left; cursor: pointer; }
+    .topic-list button:hover, .topic-list button.selected { background: var(--panel-2); color: var(--text); }
+    .topic-list button.selected { box-shadow: inset 3px 0 var(--accent); }
+    .topic-list small { display: block; margin-top: 3px; color: #768aa3; font-size: 10px; }
+    .lesson { padding: clamp(20px, 3vw, 32px); }
+    .lesson h2 { margin: 5px 0 10px; font-size: clamp(23px, 3vw, 30px); letter-spacing: -.8px; }
+    .lesson .lead { color: #afbed0; font-size: 14px; line-height: 1.7; }
+    .lesson h3 { margin: 25px 0 8px; color: var(--accent); font-size: 14px; }
+    .lesson ul { padding-left: 19px; color: #c4cfdd; font-size: 13px; line-height: 1.8; }
+    .lesson li::marker { color: var(--accent); }
+    .exam-tip { margin-top: 20px; padding: 15px; border-left: 3px solid var(--yellow); border-radius: 0 10px 10px 0; background: #292719; color: #e9d8a8; font-size: 13px; line-height: 1.55; }
+    .lesson-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 23px; }
+    .search { width: 100%; margin-bottom: 10px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 9px; outline: 0; background: #0f1928; color: var(--text); font-size: 12px; }
+    .search:focus { border-color: var(--accent); }
+    .study-header { margin-bottom: 20px; }
+    .study-header h2 { margin: 0 0 5px; font-size: 25px; letter-spacing: -.6px; }
+    .study-header p { margin: 0; color: var(--muted); font-size: 13px; }
+    .flash-wrap { max-width: 700px; margin: 0 auto; }
+    .flashcard { display: grid; place-items: center; min-height: 310px; padding: 34px; border: 1px solid #2b4560; border-radius: 22px; background: radial-gradient(circle at 50% 0, #21384f, #152338 65%); text-align: center; cursor: pointer; user-select: none; }
+    .flashcard .tag { color: var(--accent); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; }
+    .flashcard h2 { max-width: 570px; margin: 17px 0; font-size: clamp(22px, 4vw, 34px); line-height: 1.3; letter-spacing: -.7px; }
+    .flashcard .hint { color: var(--muted); font-size: 12px; }
+    .flash-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 15px; }
+    .flash-meta { display: flex; justify-content: space-between; align-items: center; max-width: 700px; margin: 0 auto 10px; color: var(--muted); font-size: 12px; }
+    .quiz-box { max-width: 760px; padding: clamp(20px, 4vw, 36px); }
+    .quiz-progress { height: 6px; margin: 18px 0 25px; border-radius: 8px; background: #26364d; overflow: hidden; }
+    .quiz-progress span { display: block; height: 100%; background: var(--accent); transition: width .25s; }
+    .quiz-box h2 { font-size: clamp(20px, 3vw, 27px); line-height: 1.4; }
+    .answers { display: grid; gap: 9px; margin-top: 20px; }
+    .answer { padding: 13px 15px; border: 1px solid var(--line); border-radius: 11px; background: #152237; color: #c9d4e2; text-align: left; cursor: pointer; }
+    .answer:hover:not(:disabled) { border-color: #6483a2; background: #1b2b42; }
+    .answer.correct { border-color: #377c67; background: #18372f; color: #a8f4d8; }
+    .answer.wrong { border-color: #854852; background: #3a252e; color: #ffc0c7; }
+    .answer:disabled { cursor: default; }
+    .feedback { min-height: 24px; margin-top: 15px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .quiz-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 15px; }
+    .reference-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .reference-table th, .reference-table td { padding: 13px 15px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .reference-table th { color: var(--accent); font-size: 11px; text-transform: uppercase; letter-spacing: .8px; }
+    .reference-table td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; }
+    .reference-table td { color: #b6c3d2; line-height: 1.5; }
+    .reference-wrap { overflow-x: auto; }
+    .checklist { display: grid; gap: 10px; }
+    .check-item { display: flex; align-items: flex-start; gap: 11px; padding: 13px; border: 1px solid var(--line); border-radius: 11px; background: #152237; color: #c4cfdd; font-size: 13px; line-height: 1.5; cursor: pointer; }
+    .check-item input { accent-color: var(--accent); margin-top: 3px; }
+    .muted { color: var(--muted); }
+    @media (max-width: 900px) { .app { grid-template-columns: 205px minmax(0,1fr); } .topic-grid { grid-template-columns: repeat(2, 1fr); } .hero { grid-template-columns: 1fr; } .focus-card { display: none; } }
+    @media (max-width: 650px) {
+      .app { display: block; padding-bottom: 70px; }
+      aside { position: fixed; z-index: 10; right: 0; bottom: 0; left: 0; padding: 7px 8px calc(7px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); border-right: 0; background: rgba(12,20,34,.97); }
+      .brand, .nav-label, .sidebar-note { display: none; }
+      .nav { grid-template-columns: repeat(5, 1fr); gap: 3px; }
+      .nav button { padding: 8px 2px; text-align: center; font-size: 10px; }
+      .nav .icon { display: block; width: auto; margin-bottom: 3px; font-size: 16px; }
+      .nav button.active { box-shadow: inset 0 2px var(--accent); }
+      main { padding: 21px 16px 30px; }
+      .topbar { margin-bottom: 22px; }
+      .exam-pill { padding: 7px 9px; font-size: 10px; }
+      .hero-card { min-height: 205px; }
+      .stats { gap: 7px; }
+      .stat { display: block; padding: 11px; }
+      .stat-icon { width: 32px; height: 32px; margin-bottom: 8px; }
+      .stat strong { font-size: 17px; }
+      .stat small { font-size: 10px; }
+      .topic-grid { grid-template-columns: 1fr; }
+      .topic-card { min-height: 125px; }
+      .two-col { grid-template-columns: 1fr; }
+      .topic-list { display: flex; gap: 6px; overflow-x: auto; padding: 8px; }
+      .topic-list button { min-width: 130px; }
+      .topic-list small { white-space: nowrap; }
+      .flashcard { min-height: 280px; }
+      .reference-table th, .reference-table td { padding: 11px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand"><div class="brand-mark">N</div><div><strong>NetSprint</strong><small>Computer Networks Study Lab</small></div></div>
+      <div class="nav-label">Study space</div>
+      <nav class="nav" aria-label="Study sections">
+        <button class="active" data-view="home"><span class="icon">⌂</span>Dashboard</button>
+        <button data-view="learn"><span class="icon">▤</span>Learn</button>
+        <button data-view="cards"><span class="icon">▱</span>Flashcards</button>
+        <button data-view="quiz"><span class="icon">✓</span>Practice quiz</button>
+        <button data-view="reference"><span class="icon">⌘</span>Quick ref</button>
+      </nav>
+      <div class="sidebar-note"><b>Study smart, not just long</b><p>Learn a layer, recall it from memory, then test yourself. Short active-recall rounds stick better than rereading.</p></div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div><div class="eyebrow">Your networking crash course</div><h1 id="page-title">Welcome back, future networker.</h1></div>
+        <div class="exam-pill">⚡ Exam mode · high-yield</div>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="hero-card">
+            <div class="eyebrow">One focused session at a time</div>
+            <h2>Make the network make sense.</h2>
+            <p>Build a clear mental model from bits on a wire to applications on the internet. Learn the essentials, retrieve them, and find the gaps before exam day.</p>
+            <button class="button" data-go="learn">Start learning <span>→</span></button>
+          </div>
+          <div class="focus-card"><div class="eyebrow">Today's focus</div><h3>Trace one packet</h3><p>Follow a browser request through DNS, transport, IP routing, and the link layer. For each step, ask: what address is used, and who handles it?</p><div class="focus-time">◷ 25-minute study sprint</div></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-icon">▤</div><div><strong id="stat-lessons">0/8</strong><small>topics reviewed</small></div></div>
+          <div class="stat"><div class="stat-icon">▱</div><div><strong id="stat-cards">0/12</strong><small>cards mastered</small></div></div>
+          <div class="stat"><div class="stat-icon">✓</div><div><strong id="stat-best">—</strong><small>best quiz score</small></div></div>
+        </div>
+        <div class="section-head"><h2>High-yield topics</h2><span>Start with the foundations</span></div>
+        <div class="topic-grid" id="home-topics"></div>
+        <div class="section-head"><h2>Your exam-eve checklist</h2><span>Saved on this device</span></div>
+        <div class="panel" style="padding:16px"><div class="checklist" id="checklist"></div></div>
+      </section>
+
+      <section class="view" id="view-learn">
+        <div class="study-header"><h2>Learn the core concepts</h2><p>Short explanations, key distinctions, and the details exam questions love.</p></div>
+        <div class="two-col">
+          <div class="panel topic-list"><input class="search" id="topic-search" placeholder="Find a topic..." aria-label="Find a topic"><div id="topic-buttons"></div></div>
+          <article class="panel lesson" id="lesson-content"></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-cards">
+        <div class="study-header"><h2>Flashcards</h2><p>Try to answer before flipping. Mark a card mastered when you can explain it without hints.</p></div>
+        <div class="flash-meta"><span id="card-count">Card 1 of 12</span><span id="card-mastery">0 mastered</span></div>
+        <div class="flash-wrap">
+          <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Flip flashcard">
+            <div><div class="tag" id="card-tag">OSI model</div><h2 id="card-text"></h2><div class="hint" id="card-hint">Think it through, then tap to reveal</div></div>
+          </div>
+          <div class="flash-controls"><button class="button secondary" id="card-prev">← Previous</button><button class="button ghost" id="card-known">Mark mastered</button><button class="button secondary" id="card-next">Next →</button></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-quiz">
+        <div class="study-header"><h2>Practice quiz</h2><p>One question at a time. Read the explanation, especially when you get one wrong.</p></div>
+        <div class="panel quiz-box" id="quiz-box"></div>
+      </section>
+
+      <section class="view" id="view-reference">
+        <div class="study-header"><h2>Quick reference</h2><p>Last-minute distinctions and values worth keeping at your fingertips.</p></div>
+        <div class="panel reference-wrap">
+          <table class="reference-table">
+            <thead><tr><th>Concept</th><th>Remember</th></tr></thead>
+            <tbody>
+              <tr><td>OSI layers</td><td>Physical → Data Link → Network → Transport → Session → Presentation → Application (1 to 7). PDU mnemonic: Bits, Frames, Packets, Segments, Data.</td></tr>
+              <tr><td>TCP/IP layers</td><td>Link → Internet → Transport → Application. The OSI model is a reference model; real protocols do not always fit neatly into one layer.</td></tr>
+              <tr><td>Address types</td><td>MAC: local link delivery. IP: routing between networks. Port: process/service at a host.</td></tr>
+              <tr><td>TCP vs UDP</td><td>TCP: connection-oriented byte stream, ordered reliable delivery, flow/congestion control. UDP: datagrams, no built-in delivery/order guarantee, lower overhead.</td></tr>
+              <tr><td>Common ports</td><td>HTTP 80 · HTTPS 443 · DNS 53 (UDP mostly, TCP also) · DHCP 67/68 UDP · SSH 22 · SMTP 25 · NTP 123 UDP.</td></tr>
+              <tr><td>IPv4 private ranges</td><td>10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16. Private addresses are not globally routed on the public internet.</td></tr>
+              <tr><td>Subnetting</td><td>IPv4 has 32 bits. Prefix /n means n network bits; host bits = 32 − n. Classic usable hosts = 2^(host bits) − 2 (exceptions: /31 point-to-point, /32 host route).</td></tr>
+              <tr><td>DNS</td><td>Hierarchical name resolution. Common record types: A (IPv4), AAAA (IPv6), CNAME (alias), MX (mail), NS (name server), TXT (text).</td></tr>
+              <tr><td>DHCP (DORA)</td><td>Discover → Offer → Request → Acknowledge. Assigns configuration such as IP address, subnet mask, default gateway, and DNS server.</td></tr>
+              <tr><td>ARP</td><td>On IPv4 LANs, resolves a next-hop IPv4 address to a MAC address. A host ARPs for its gateway's MAC when the destination is off-subnet.</td></tr>
+              <tr><td>Routing</td><td>Routers forward packets using destination IP and a routing table, usually applying longest-prefix match. Ethernet frames are rebuilt for each link.</td></tr>
+              <tr><td>TCP handshake</td><td>SYN → SYN-ACK → ACK. Connection teardown is typically a four-step FIN/ACK exchange; RST aborts a connection.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="exam-tip"><b>Subnetting sanity check:</b> for /26, there are 6 host bits, 64 total addresses, typically 62 usable. Network blocks in the last octet increment by 64: .0, .64, .128, .192.</div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const topics = [
+      { id: "layers", title: "Layered models", time: "5 min", short: "Understand what each layer does and how encapsulation works.", lead: "Networking is easier to reason about when communication is split into layers. Each layer offers a service to the one above and uses the one below.", points: ["OSI has 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application.", "The practical TCP/IP model is commonly shown as Link, Internet, Transport, Application; mappings to OSI vary by textbook.", "Encapsulation adds control information as data moves down the sender's stack: application data → TCP segment/UDP datagram → IP packet → link-layer frame → bits.", "At the receiver, each layer processes and removes its corresponding header. A router generally processes the link and network layers, not the application payload."], tip: "If asked which layer handles a function, separate the address types: MAC belongs to a local link, IP to internetwork routing, and port numbers to transport/process delivery." },
+      { id: "ethernet", title: "Ethernet, MAC & ARP", time: "6 min", short: "See how devices deliver frames across a local network.", lead: "A link layer carries frames over one local network segment. Ethernet uses MAC addresses for local delivery; ARP helps IPv4 devices discover a neighbor's MAC address.", points: ["A MAC address identifies a network interface on the local link; it is not the address used by routers for end-to-end routing.", "A switch learns source MAC addresses and forwards frames based on its MAC table; unknown unicast traffic is typically flooded within the VLAN.", "ARP request is broadcast on the local LAN; the device owning the IPv4 address replies with its MAC address.", "For an off-subnet destination, the sender resolves the default gateway's MAC, while the IP packet keeps its remote destination IP."], tip: "Ethernet source/destination MAC addresses change at every routed hop; source/destination IP addresses usually stay end-to-end, except when NAT modifies them." },
+      { id: "ip", title: "IP addressing & subnetting", time: "8 min", short: "Read prefixes, identify networks, and reason about hosts.", lead: "IP provides logical addressing and best-effort delivery between networks. A subnet prefix separates the network portion of an address from the host portion.", points: ["IPv4 addresses contain 32 bits. A /24 prefix means the first 24 bits identify the network, leaving 8 host bits.", "To find a subnet, apply the subnet mask (bitwise AND) to an address. The block size is 2^(host bits) addresses.", "For ordinary IPv4 subnets, network and broadcast addresses are not assigned to hosts; usable hosts = 2^h − 2. Remember the /31 and /32 exceptions.", "IPv6 uses 128-bit addresses; it has no broadcast, and Neighbor Discovery replaces ARP functions."], tip: "For /26: 6 host bits gives 64 total addresses and usually 62 usable. In a /24, /26 subnets begin at .0, .64, .128, and .192." },
+      { id: "routing", title: "Routing & forwarding", time: "6 min", short: "Follow a packet across networks and through routers.", lead: "Routing selects a path; forwarding moves an individual packet to the next hop. Each router consults its forwarding information to send traffic toward the destination.", points: ["A host compares the destination with its own subnet. Local destination: send directly; remote destination: send to the default gateway.", "Routers use the destination IP and routing table. Longest-prefix match chooses the most specific matching route.", "At every routed hop, the incoming frame is removed and a new link-layer frame is built for the next link; the IP packet is forwarded.", "IPv4 TTL (IPv6 Hop Limit) is decremented at each router to prevent packets circulating forever. ICMP reports errors and supports diagnostics."], tip: "Default gateway is the next hop for destinations without a more specific local route; it is not necessarily the final destination." },
+      { id: "transport", title: "TCP & UDP", time: "7 min", short: "Compare reliability, ordering, flow, and congestion control.", lead: "The transport layer delivers data between application processes. TCP and UDP are the two transport protocols most often compared in exams.", points: ["TCP is connection-oriented and provides a reliable, ordered byte stream using sequence numbers, acknowledgements, and retransmission.", "TCP flow control protects the receiver; congestion control responds to network capacity. They solve different problems.", "UDP sends independent datagrams with minimal protocol machinery; the application handles reliability or ordering if it needs them.", "Port numbers identify application endpoints. TCP and UDP have separate port spaces, and a socket address includes an IP address and port."], tip: "TCP does not preserve application message boundaries: it is a byte stream. One write by the sender does not guarantee one read at the receiver." },
+      { id: "dns", title: "DNS & DHCP", time: "6 min", short: "Learn name resolution and automatic host configuration.", lead: "DNS maps domain names to records; DHCP provides hosts with network configuration. Both are essential before most clients can conveniently communicate.", points: ["DNS is hierarchical and distributed. A resolver may check cache, then query root, TLD, and authoritative servers.", "A records map names to IPv4 addresses; AAAA to IPv6; MX to mail exchangers; CNAME creates an alias.", "DHCP commonly uses DORA: Discover, Offer, Request, Acknowledge. A client can receive an IP, mask, gateway, lease, and DNS server.", "DNS commonly uses UDP port 53 for queries, but TCP is also used, including for large responses and zone transfers."], tip: "When a hostname fails but an IP address works, DNS is a strong suspect. When a host has no valid lease/configuration, check DHCP." },
+      { id: "application", title: "HTTP, TLS & common services", time: "6 min", short: "Connect application protocols, ports, and security.", lead: "Application protocols define how software exchanges meaningful requests and responses. They rely on lower layers for delivery.", points: ["HTTP is an application-layer request/response protocol. HTTPS is HTTP protected by TLS.", "TLS authenticates the server (usually with certificates) and provides encryption and integrity; it runs above a transport protocol, commonly TCP for HTTPS.", "Common TCP ports: HTTP 80, HTTPS 443, SSH 22, SMTP 25. DNS 53 and DHCP 67/68 commonly use UDP, with DNS also using TCP.", "A URL hostname is resolved through DNS; the client then establishes transport, negotiates TLS for HTTPS, and sends an HTTP request."], tip: "Port numbers are conventions, not proof of what traffic contains. A service can run on a non-default port." },
+      { id: "wireless", title: "Wireless, NAT & troubleshooting", time: "6 min", short: "Review Wi-Fi basics and a systematic troubleshooting flow.", lead: "Wireless LANs share a radio medium. NAT is commonly used at network boundaries to translate private addresses, while layered troubleshooting helps isolate faults.", points: ["Wi-Fi (IEEE 802.11) uses radio and link-layer mechanisms; clients associate with an access point to join a wireless LAN.", "NAT translates addresses (and often ports) between networks. It conserves IPv4 addresses but is not itself a security firewall.", "Troubleshoot from local to remote: link/association → IP configuration → gateway reachability → DNS → transport/application service.", "Ping uses ICMP echo messages; traceroute uses TTL/Hop Limit behavior and ICMP responses (details vary by operating system)."], tip: "A successful ping to an IP but failure by hostname points toward name resolution; failure to reach the gateway points earlier in the path." }
+    ];
+    const cards = [
+      { tag: "Layered models", q: "Which layer is responsible for logical addressing and routing between networks?", a: "The Network layer (OSI Layer 3). IP is the main example. Routers forward packets based on destination IP addresses." },
+      { tag: "Encapsulation", q: "Put these in sender order, from application data to the wire: frame, bits, segment, packet.", a: "Segment → packet → frame → bits. Each lower layer encapsulates the data from above." },
+      { tag: "Ethernet", q: "An IPv4 host is sending to a server on another subnet. Whose MAC address goes in the first Ethernet frame?", a: "The default gateway's MAC address. The destination IP remains the remote server's IP; the router forwards onward." },
+      { tag: "ARP", q: "What does ARP resolve, and where does the request travel?", a: "ARP resolves a local IPv4 next-hop address to a MAC address. Its request is broadcast on the local LAN." },
+      { tag: "Subnetting", q: "How many total IPv4 addresses are in a /26 subnet? Typically usable host addresses?", a: "64 total (2^6); typically 62 usable after excluding network and broadcast addresses." },
+      { tag: "Routing", q: "What is longest-prefix match?", a: "When multiple routes match a destination, choose the route with the most specific (longest) network prefix." },
+      { tag: "TCP", q: "Name the TCP three-way handshake.", a: "SYN → SYN-ACK → ACK. It establishes and synchronizes a TCP connection." },
+      { tag: "TCP vs UDP", q: "Which protocol provides a reliable ordered byte stream: TCP or UDP?", a: "TCP. UDP provides datagrams without built-in reliable delivery or ordering." },
+      { tag: "Transport", q: "How do flow control and congestion control differ?", a: "Flow control prevents overwhelming the receiver; congestion control responds to load/capacity in the network." },
+      { tag: "DNS", q: "What do A, AAAA, and MX records represent?", a: "A maps to IPv4; AAAA maps to IPv6; MX identifies mail exchangers for a domain." },
+      { tag: "DHCP", q: "What does DORA stand for in DHCP?", a: "Discover → Offer → Request → Acknowledge, the common four-message address allocation sequence." },
+      { tag: "Security", q: "What does TLS add to HTTPS?", a: "TLS provides encryption and integrity and typically authenticates the server using certificates." }
+    ];
+    const questions = [
+      { q: "Which OSI layer is primarily responsible for routing packets between networks?", options: ["Data Link", "Network", "Transport", "Session"], answer: 1, why: "The Network layer (Layer 3), where IP operates, provides logical addressing and routing." },
+      { q: "A host wants to send an IPv4 packet to an address outside its subnet. Which MAC address does it need first?", options: ["The remote server's MAC", "The DNS server's MAC", "The default gateway's MAC", "The switch's MAC"], answer: 2, why: "MAC delivery is local-link only. The host sends the frame to its default gateway, which routes the IP packet onward." },
+      { q: "How many total addresses are in an IPv4 /27 subnet?", options: ["16", "30", "32", "62"], answer: 2, why: "A /27 leaves 5 host bits: 2^5 = 32 total addresses. In an ordinary subnet, 30 are typically usable by hosts." },
+      { q: "Which is the correct TCP three-way handshake?", options: ["ACK → SYN → FIN", "SYN → SYN-ACK → ACK", "SYN → ACK → SYN-ACK", "FIN → FIN-ACK → ACK"], answer: 1, why: "TCP establishes a connection with SYN, SYN-ACK, and ACK." },
+      { q: "Which statement about UDP is correct?", options: ["It guarantees ordered delivery", "It retransmits lost packets by default", "It is connectionless and has low overhead", "It is only used for DNS"], answer: 2, why: "UDP sends independent datagrams and does not provide built-in reliability or ordering. Many applications use it, not just DNS." },
+      { q: "A switch receives a frame with an unknown destination MAC. What does it typically do within that VLAN?", options: ["Drop it immediately", "Flood it out other ports except the incoming port", "Send it to the default gateway only", "Convert it into an IP broadcast"], answer: 1, why: "Unknown unicast frames are typically flooded within the VLAN so the destination can receive the frame." },
+      { q: "What is the main purpose of DNS?", options: ["Assign IP addresses dynamically", "Map domain names to records such as IP addresses", "Encrypt web traffic", "Forward packets between networks"], answer: 1, why: "DNS is a distributed naming system that returns records such as A and AAAA addresses." },
+      { q: "What does the 'A' in DHCP's DORA sequence stand for?", options: ["Address", "Acknowledge", "Authenticate", "Assign"], answer: 1, why: "DORA is Discover, Offer, Request, Acknowledge." },
+      { q: "Which address does a router primarily inspect to choose the next hop for a typical IP packet?", options: ["Destination IP address", "Source MAC address", "TCP source port", "Ethernet frame length"], answer: 0, why: "Routers make forwarding decisions using the destination IP and their routing table." },
+      { q: "Which statement best describes TCP flow control?", options: ["It prevents the sender from overwhelming the receiver", "It chooses the route through the internet", "It encrypts application data", "It prevents Ethernet collisions"], answer: 0, why: "Flow control matches the sender's rate to receiver capacity. Congestion control addresses network load." },
+      { q: "Which port is the conventional default for HTTPS?", options: ["22", "53", "80", "443"], answer: 3, why: "HTTPS conventionally uses TCP port 443." },
+      { q: "Why does an IPv4 router decrement TTL?", options: ["To identify a private address", "To prevent a packet circulating forever", "To calculate the subnet mask", "To encrypt the payload"], answer: 1, why: "TTL is reduced at each router; when it reaches zero, the packet is discarded, preventing endless loops." }
+    ];
+    const checklistItems = ["I can explain the OSI layers and encapsulation in order.", "I can distinguish MAC, IP, and port addresses.", "I can calculate basic /24, /26, and /27 subnet sizes.", "I can compare TCP and UDP, including flow vs congestion control.", "I can trace DNS → transport → IP → link for a web request.", "I have completed a quiz and reviewed every missed question."];
+    const readStore = (key, fallback) => { try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; } catch { return fallback; } };
+    const state = {
+      done: readStore("netsprint-done", []),
+      known: readStore("netsprint-known", []),
+      checks: readStore("netsprint-checks", []),
+      best: Number(localStorage.getItem("netsprint-best") || 0),
+      topic: "layers", card: 0, flipped: false, quizIndex: 0, quizScore: 0, answered: false, quizStarted: false
+    };
+    const save = () => {
+      localStorage.setItem("netsprint-done", JSON.stringify(state.done));
+      localStorage.setItem("netsprint-known", JSON.stringify(state.known));
+      localStorage.setItem("netsprint-checks", JSON.stringify(state.checks));
+    };
+    const topicById = id => topics.find(topic => topic.id === id);
+    function updateStats() {
+      document.getElementById("stat-lessons").textContent = `${state.done.length}/${topics.length}`;
+      document.getElementById("stat-cards").textContent = `${state.known.length}/${cards.length}`;
+      document.getElementById("stat-best").textContent = state.best ? `${state.best}/${questions.length}` : "—";
+    }
+    function renderHome() {
+      document.getElementById("home-topics").innerHTML = topics.map((topic, i) => `
+        <article class="topic-card" data-topic="${topic.id}"><div class="topic-top"><span>0${i + 1} · ${topic.time}</span><span>${state.done.includes(topic.id) ? "✓ Done" : "→"}</span></div>
+          <h3>${topic.title}</h3><p>${topic.short}</p><div class="progress-track"><span style="width:${state.done.includes(topic.id) ? "100%" : "0%"}"></span></div></article>`).join("");
+      document.getElementById("checklist").innerHTML = checklistItems.map((item, i) => `<label class="check-item"><input type="checkbox" data-check="${i}" ${state.checks.includes(i) ? "checked" : ""}><span>${item}</span></label>`).join("");
+      updateStats();
+    }
+    function renderTopicList(filter = "") {
+      const target = document.getElementById("topic-buttons");
+      const filtered = topics.filter(t => (t.title + " " + t.short).toLowerCase().includes(filter.toLowerCase()));
+      target.innerHTML = filtered.length ? filtered.map(t => `<button data-topic="${t.id}" class="${state.topic === t.id ? "selected" : ""}">${t.title}<small>${t.time} · ${state.done.includes(t.id) ? "Reviewed" : "Not reviewed"}</small></button>`).join("") : `<p class="muted" style="padding:10px;font-size:12px">No matching topics.</p>`;
+    }
+    function renderLesson() {
+      const topic = topicById(state.topic);
+      if (!topic) return;
+      document.getElementById("lesson-content").innerHTML = `<div class="eyebrow">${topic.time} read · Core concepts</div><h2>${topic.title}</h2><p class="lead">${topic.lead}</p><h3>What to know</h3><ul>${topic.points.map(p => `<li>${p}</li>`).join("")}</ul><div class="exam-tip"><b>Exam tip:</b> ${topic.tip}</div><div class="lesson-actions"><button class="button" id="mark-done">${state.done.includes(topic.id) ? "✓ Reviewed" : "Mark reviewed"}</button><button class="button secondary" id="lesson-next">Next topic →</button></div>`;
+      renderTopicList(document.getElementById("topic-search").value);
+    }
+    function renderCard() {
+      const card = cards[state.card];
+      document.getElementById("card-count").textContent = `Card ${state.card + 1} of ${cards.length}`;
+      document.getElementById("card-mastery").textContent = `${state.known.length} mastered`;
+      document.getElementById("card-tag").textContent = card.tag;
+      document.getElementById("card-text").textContent = state.flipped ? card.a : card.q;
+      document.getElementById("card-hint").textContent = state.flipped ? "Tap again to see the question" : "Think it through, then tap to reveal";
+      document.getElementById("card-known").textContent = state.known.includes(state.card) ? "✓ Mastered" : "Mark mastered";
+    }
+    function renderQuiz() {
+      const box = document.getElementById("quiz-box");
+      if (!state.quizStarted) {
+        box.innerHTML = `<div class="eyebrow">12 questions · instant explanations</div><h2>Check what you can recall.</h2><p class="muted" style="font-size:13px;line-height:1.6">Choose an answer for each question. You can retry as often as you like; your best score is saved on this device.</p><button class="button" id="quiz-start">Start quiz →</button>`;
+        return;
+      }
+      if (state.quizIndex >= questions.length) {
+        const score = state.quizScore;
+        if (score > state.best) { state.best = score; localStorage.setItem("netsprint-best", String(score)); }
+        updateStats();
+        const missed = questions.length - score;
+        box.innerHTML = `<div class="eyebrow">Quiz complete</div><h2>${score >= 10 ? "Strong work — you're exam-ready." : score >= 7 ? "Good progress. Patch the gaps." : "Good start. Review and try again."}</h2><p style="font-size:21px;font-weight:800">${score} / ${questions.length} correct</p><p class="muted" style="font-size:13px">${missed === 0 ? "Perfect run. Explain the concepts out loud to lock them in." : `${missed} question${missed === 1 ? "" : "s"} to revisit. Check the Learn section and Quick ref.`}</p><button class="button" id="quiz-retry">Try again</button>`;
+        return;
+      }
+      const item = questions[state.quizIndex];
+      box.innerHTML = `<div class="eyebrow">Question ${state.quizIndex + 1} of ${questions.length} · Score ${state.quizScore}</div><div class="quiz-progress"><span style="width:${state.quizIndex / questions.length * 100}%"></span></div><h2>${item.q}</h2><div class="answers">${item.options.map((opt, i) => `<button class="answer" data-answer="${i}" ${state.answered ? "disabled" : ""}>${String.fromCharCode(65 + i)}. ${opt}</button>`).join("")}</div><div class="feedback" id="quiz-feedback">${state.answered ? item.why : "Choose the best answer."}</div><div class="quiz-footer"><span class="muted" style="font-size:12px">Trust your reasoning; read the why.</span><button class="button" id="quiz-next" ${state.answered ? "" : "disabled"}>${state.quizIndex === questions.length - 1 ? "See results" : "Next question →"}</button></div>`;
+      if (state.answered) {
+        box.querySelectorAll(".answer").forEach((button, i) => {
+          if (i === item.answer) button.classList.add("correct");
+          else if (Number(button.dataset.answer) === state.lastAnswer) button.classList.add("wrong");
+        });
+      }
+    }
+    function showView(name) {
+      document.querySelectorAll(".view").forEach(view => view.classList.toggle("active", view.id === `view-${name}`));
+      document.querySelectorAll(".nav button").forEach(button => button.classList.toggle("active", button.dataset.view === name));
+      const titles = { home: "Welcome back, future networker.", learn: "Learn with clarity.", cards: "Recall it. Own it.", quiz: "Test your understanding.", reference: "Quick reference." };
+      document.getElementById("page-title").textContent = titles[name];
+      if (name === "learn") { renderTopicList(document.getElementById("topic-search").value); renderLesson(); }
+      if (name === "cards") renderCard();
+      if (name === "quiz") renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.addEventListener("click", event => {
+      const nav = event.target.closest("[data-view]");
+      if (nav) { showView(nav.dataset.view); return; }
+      const go = event.target.closest("[data-go]");
+      if (go) { showView(go.dataset.go); return; }
+      const topicButton = event.target.closest("[data-topic]");
+      if (topicButton) { state.topic = topicButton.dataset.topic; showView("learn"); renderLesson(); return; }
+      if (event.target.closest("#mark-done")) {
+        if (!state.done.includes(state.topic)) state.done.push(state.topic);
+        save(); renderHome(); renderLesson(); return;
+      }
+      if (event.target.closest("#lesson-next")) {
+        const index = topics.findIndex(t => t.id === state.topic);
+        state.topic = topics[(index + 1) % topics.length].id; renderLesson(); return;
+      }
+      if (event.target.closest("#flashcard")) { state.flipped = !state.flipped; renderCard(); return; }
+      if (event.target.closest("#card-prev")) { state.card = (state.card - 1 + cards.length) % cards.length; state.flipped = false; renderCard(); return; }
+      if (event.target.closest("#card-next")) { state.card = (state.card + 1) % cards.length; state.flipped = false; renderCard(); return; }
+      if (event.target.closest("#card-known")) {
+        if (state.known.includes(state.card)) state.known = state.known.filter(n => n !== state.card);
+        else state.known.push(state.card);
+        save(); renderCard(); renderHome(); return;
+      }
+      if (event.target.closest("#quiz-start")) { state.quizStarted = true; state.quizIndex = 0; state.quizScore = 0; state.answered = false; renderQuiz(); return; }
+      if (event.target.closest("#quiz-retry")) { state.quizStarted = false; state.quizIndex = 0; state.quizScore = 0; state.answered = false; renderQuiz(); return; }
+      const answer = event.target.closest("[data-answer]");
+      if (answer && !state.answered) {
+        const item = questions[state.quizIndex];
+        state.lastAnswer = Number(answer.dataset.answer);
+        state.answered = true;
+        if (state.lastAnswer === item.answer) state.quizScore++;
+        renderQuiz(); return;
+      }
+      if (event.target.closest("#quiz-next") && state.answered) {
+        state.quizIndex++; state.answered = false; renderQuiz(); return;
+      }
+      const checkbox = event.target.closest("[data-check]");
+      if (checkbox) {
+        const index = Number(checkbox.dataset.check);
+        state.checks = checkbox.checked ? [...new Set([...state.checks, index])] : state.checks.filter(n => n !== index);
+        save();
+      }
+    });
+    document.getElementById("topic-search").addEventListener("input", event => renderTopicList(event.target.value));
+    document.getElementById("flashcard").addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); state.flipped = !state.flipped; renderCard(); }
+    });
+    renderHome();
+    renderTopicList();
+    renderLesson();
+    renderCard();
+  </script>
+</body>
+</html>
