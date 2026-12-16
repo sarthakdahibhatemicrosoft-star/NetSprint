@@ -3,7 +3,7 @@
   <h1>NetSprint</h1>
   <p><strong>A focused study lab for computer networks.</strong></p>
   <p>Learn the layers. Trace the packet. Walk into the exam ready.</p>
-  <p><a href="https://networking-study-app.vercel.app/"><strong>Open the live app →</strong></a></p>
+  <p><a href="https://netsprint-study.vercel.app/"><strong>Open the live app →</strong></a></p>
 </div>
 
 ---

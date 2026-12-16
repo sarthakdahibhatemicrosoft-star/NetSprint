@@ -7,7 +7,7 @@
   <title>NetSprint — Computer Networks Study Lab</title>
   <meta name="description" content="A focused, interactive computer networks study lab with concise lessons, flashcards, and exam practice.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://networking-study-app.vercel.app/">
+  <meta property="og:url" content="https://netsprint-study.vercel.app/">
   <meta property="og:title" content="NetSprint — Computer Networks Study Lab">
   <meta property="og:description" content="Learn networking concepts, recall them with flashcards, and practice for your exam.">
   <meta name="twitter:card" content="summary">
@@ -159,6 +159,145 @@
       .topic-list small { white-space: nowrap; }
       .flashcard { min-height: 280px; }
       .reference-table th, .reference-table td { padding: 11px 10px; }
+    }
+    :root {
+      --panel: #121f32;
+      --panel-2: #192b40;
+      --line: rgba(148, 174, 204, .16);
+      --accent: #75f0c7;
+      --radius: 20px;
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 82% 0%, rgba(52, 104, 139, .2), transparent 38rem),
+        radial-gradient(ellipse at 5% 38%, rgba(38, 94, 89, .1), transparent 30rem),
+        var(--bg);
+      background-attachment: fixed;
+    }
+    ::selection { background: rgba(117, 240, 199, .25); color: var(--text); }
+    button { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, input:focus-visible, .topic-card:focus-visible, .flashcard:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    aside {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      height: 100vh;
+      border-right-color: rgba(148, 174, 204, .12);
+      background: rgba(10, 17, 29, .72);
+      backdrop-filter: blur(18px);
+    }
+    .brand-mark {
+      box-shadow: 0 7px 22px rgba(110, 231, 194, .18);
+    }
+    .nav button { border: 1px solid transparent; }
+    .nav button:hover { border-color: rgba(148, 174, 204, .1); }
+    .nav button.active {
+      border-color: rgba(117, 240, 199, .14);
+      background: linear-gradient(100deg, rgba(117, 240, 199, .12), rgba(117, 240, 199, .035));
+    }
+    main { padding-top: clamp(24px, 4vw, 42px); }
+    .topbar { margin-bottom: clamp(26px, 4vw, 40px); }
+    h1 { letter-spacing: -1.5px; }
+    .exam-pill {
+      border-color: rgba(255, 212, 119, .2);
+      background: rgba(255, 212, 119, .08);
+    }
+    .hero-card {
+      border-color: rgba(117, 190, 218, .24);
+      background:
+        radial-gradient(circle at 88% 18%, rgba(117, 240, 199, .13), transparent 13rem),
+        linear-gradient(128deg, #1a344b, #17273c 58%, #16243a);
+      box-shadow: inset 0 1px rgba(255, 255, 255, .035), 0 18px 48px rgba(0, 0, 0, .13);
+    }
+    .hero-card:after { color: rgba(117, 240, 199, .07); }
+    .button {
+      min-height: 42px;
+      box-shadow: 0 7px 18px rgba(110, 231, 194, .12);
+    }
+    .button.secondary, .button.ghost { box-shadow: none; }
+    .button:focus-visible { outline-offset: 4px; }
+    .focus-card, .stat, .topic-card, .panel, .flashcard, .check-item {
+      box-shadow: inset 0 1px rgba(255, 255, 255, .025), 0 10px 28px rgba(0, 0, 0, .08);
+    }
+    .focus-card, .stat, .panel {
+      border-color: rgba(148, 174, 204, .15);
+      background: linear-gradient(145deg, rgba(23, 38, 58, .96), rgba(16, 29, 46, .96));
+    }
+    .stat, .topic-card, .check-item { transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+    .stat:hover, .topic-card:hover, .check-item:hover {
+      border-color: rgba(117, 240, 199, .32);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, .16);
+    }
+    .topic-card {
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(148, 174, 204, .14);
+      background: linear-gradient(145deg, rgba(22, 37, 57, .98), rgba(17, 30, 47, .98));
+    }
+    .topic-card:hover { transform: translateY(-3px); }
+    .topic-card h3 { letter-spacing: -.2px; }
+    .topic-top span:last-child { color: var(--accent); }
+    .topic-list button { transition: background .18s ease, color .18s ease; }
+    .lesson, .quiz-box { box-shadow: 0 18px 48px rgba(0, 0, 0, .12); }
+    .search {
+      min-height: 42px;
+      background: rgba(9, 17, 29, .62);
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    .search:focus { box-shadow: 0 0 0 3px rgba(117, 240, 199, .1); }
+    .flashcard {
+      border-color: rgba(117, 190, 218, .23);
+      background:
+        radial-gradient(circle at 50% 0, rgba(117, 240, 199, .1), transparent 55%),
+        linear-gradient(145deg, #192e46, #121f33 76%);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, .17);
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .flashcard:hover { border-color: rgba(117, 240, 199, .35); transform: translateY(-2px); }
+    .answer { transition: border-color .18s ease, background .18s ease, transform .18s ease; }
+    .answer:hover:not(:disabled) { transform: translateX(3px); }
+    .check-item { background: rgba(21, 34, 55, .82); }
+    .reference-wrap { border-radius: 12px; }
+    @media (min-width: 651px) and (max-width: 1100px) {
+      .app { grid-template-columns: 220px minmax(0, 1fr); }
+      .two-col { grid-template-columns: 220px minmax(0, 1fr); }
+      main { padding-right: clamp(20px, 3vw, 34px); padding-left: clamp(20px, 3vw, 34px); }
+    }
+    @media (max-width: 650px) {
+      aside {
+        position: fixed;
+        z-index: 10;
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        align-self: auto;
+        height: auto;
+        background: rgba(10, 17, 29, .9);
+        backdrop-filter: blur(20px);
+      }
+      .nav button { min-height: 48px; }
+      main { padding-top: 22px; }
+      .topbar { align-items: flex-start; }
+      .exam-pill { margin-top: 2px; }
+      .hero-card { border-radius: 18px; }
+      .topic-card { min-height: 118px; }
+      .flashcard { border-radius: 18px; }
+    }
+    @media (max-width: 390px) {
+      main { padding-right: 13px; padding-left: 13px; }
+      .topbar { flex-direction: column; gap: 10px; }
+      .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stat { padding: 9px; }
+      .stat small { line-height: 1.35; }
+      .nav button { font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
